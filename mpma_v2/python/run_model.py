@@ -1,0 +1,66 @@
+"""Run the Python golden model from the input/configuration columns of an RTL trace."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from pathlib import Path
+from typing import Dict, Optional
+
+from model import MemorySystem, input_fields, trace_output_fields
+
+
+def simulate_trace(source: Path, destination: Path) -> int:
+    model = MemorySystem()
+    previous_inputs: Optional[Dict[str, int]] = None
+    count = 0
+    with source.open("r", newline="", encoding="ascii") as input_stream:
+        reader = csv.DictReader(input_stream)
+        if not reader.fieldnames:
+            raise ValueError("input trace has no CSV header")
+        missing = [field for field in ["cycle"] + input_fields() if field not in reader.fieldnames]
+        if missing:
+            raise ValueError("input trace is missing columns: " + ", ".join(missing))
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("w", newline="", encoding="ascii") as output_stream:
+            fields = ["cycle"] + input_fields() + trace_output_fields()
+            writer = csv.DictWriter(output_stream, fieldnames=fields)
+            writer.writeheader()
+            for row in reader:
+                current_inputs = {name: int(row[name], 0) for name in input_fields()}
+                if not current_inputs["rst_n"]:
+                    model.async_reset()
+                    outputs = model.outputs()
+                elif previous_inputs is None:
+                    outputs = model.outputs()
+                else:
+                    outputs = model.step(previous_inputs)
+                writer.writerow({
+                    "cycle": row["cycle"],
+                    **current_inputs,
+                    **{name: "" if outputs[name] is None else outputs[name]
+                       for name in trace_output_fields()},
+                })
+                previous_inputs = current_inputs
+                count += 1
+    if not count:
+        raise ValueError("input trace contains no data rows")
+    return count
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input_trace", type=Path, nargs="?", default=Path("results/trace.txt"))
+    parser.add_argument("--out", type=Path, default=Path("results/python_trace.csv"))
+    args = parser.parse_args()
+    try:
+        count = simulate_trace(args.input_trace, args.out)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print("Python model simulated %d trace cycles" % count)
+    print("Saved independent model outputs to %s" % args.out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

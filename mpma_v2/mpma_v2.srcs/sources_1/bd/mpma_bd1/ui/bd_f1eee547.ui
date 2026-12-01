@@ -1,0 +1,102 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.710807",
+   "Default View_TopLeft":"-1999,-637",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port port-id_clk_100MHz -pg 1 -lvl 0 -x -1540 -y -380 -defaultsOSRD
+preplace port port-id_reset_rtl_0 -pg 1 -lvl 0 -x -1540 -y -410 -defaultsOSRD
+preplace port port-id_reg_wr_0 -pg 1 -lvl 0 -x -1540 -y 190 -defaultsOSRD
+preplace port port-id_reg_en_0 -pg 1 -lvl 0 -x -1540 -y 160 -defaultsOSRD
+preplace port port-id_port_en_0 -pg 1 -lvl 0 -x -1540 -y -270 -defaultsOSRD
+preplace port port-id_port_wr_0 -pg 1 -lvl 0 -x -1540 -y -240 -defaultsOSRD
+preplace port port-id_port_ready_0 -pg 1 -lvl 5 -x 600 -y -210 -defaultsOSRD
+preplace portBus reg_addr_0 -pg 1 -lvl 0 -x -1540 -y 220 -defaultsOSRD
+preplace portBus reg_wdata_0 -pg 1 -lvl 0 -x -1540 -y 250 -defaultsOSRD
+preplace portBus port_priority_0 -pg 1 -lvl 0 -x -1540 -y -150 -defaultsOSRD
+preplace portBus port_addr_0 -pg 1 -lvl 0 -x -1540 -y -210 -defaultsOSRD
+preplace portBus port_wdata_0 -pg 1 -lvl 0 -x -1540 -y -180 -defaultsOSRD
+preplace portBus port_burst_len_0 -pg 1 -lvl 0 -x -1540 -y -120 -defaultsOSRD
+preplace portBus port_rdata_0 -pg 1 -lvl 5 -x 600 -y -240 -defaultsOSRD
+preplace portBus port_priority_0_0 -pg 1 -lvl 5 -x 600 -y 400 -defaultsOSRD
+preplace portBus port_priority_2_0 -pg 1 -lvl 5 -x 600 -y 500 -defaultsOSRD
+preplace portBus port_priority_1_0 -pg 1 -lvl 5 -x 600 -y 430 -defaultsOSRD
+preplace portBus port_priority_3_0 -pg 1 -lvl 5 -x 600 -y 470 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x -1260 -y -390 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 1 -x -1260 -y -540 -defaultsOSRD
+preplace inst scheduler_qos_0 -pg 1 -lvl 3 -x -100 -y -310 -defaultsOSRD
+preplace inst port_if_enhanced_0 -pg 1 -lvl 1 -x -1260 -y -160 -defaultsOSRD
+preplace inst performance_monitor_0 -pg 1 -lvl 3 -x -100 -y 320 -defaultsOSRD
+preplace inst config_registers_0 -pg 1 -lvl 2 -x -690 -y 390 -defaultsOSRD
+preplace inst bram_ctrl_0 -pg 1 -lvl 4 -x 450 -y -340 -defaultsOSRD
+preplace netloc bram_ctrl_0_rdata 1 2 3 -300 -100 NJ -100 580
+preplace netloc clk_100MHz_1 1 0 1 NJ -380
+preplace netloc clk_wiz_0_clk_out1 1 0 4 -1440 0 -940 -400 -450 -500 300
+preplace netloc config_registers_0_arbiter_mode 1 2 1 -430 -400n
+preplace netloc config_registers_0_port_priority_0 1 2 3 -400J 600 270J 400 NJ
+preplace netloc config_registers_0_port_priority_1 1 2 3 -420J 610 280J 430 NJ
+preplace netloc config_registers_0_port_priority_2 1 2 3 -440J 620 300J 500 NJ
+preplace netloc config_registers_0_port_priority_3 1 2 3 -490J 640 290J 470 NJ
+preplace netloc config_registers_0_port_weight_0 1 2 1 -410 -380n
+preplace netloc config_registers_0_port_weight_1 1 2 1 -400 -360n
+preplace netloc config_registers_0_port_weight_2 1 2 1 -390 -340n
+preplace netloc config_registers_0_port_weight_3 1 2 1 -360 -320n
+preplace netloc config_registers_0_reset_counters 1 0 3 -1470 90 -960J 90 -330
+preplace netloc config_registers_0_reset_counters1 1 2 1 -330 280n
+preplace netloc performance_monitor_0_active_cycles 1 1 3 -970 730 NJ 730 160
+preplace netloc performance_monitor_0_avg_latency_0 1 1 3 -980 740 NJ 740 170
+preplace netloc performance_monitor_0_avg_latency_1 1 1 3 -990 750 NJ 750 100
+preplace netloc performance_monitor_0_avg_latency_2 1 1 3 -910 40 -380J 20 150
+preplace netloc performance_monitor_0_avg_latency_3 1 1 3 -920 0 NJ 0 180
+preplace netloc performance_monitor_0_conflict_count_0 1 1 3 -900 50 -350J 40 110
+preplace netloc performance_monitor_0_conflict_count_1 1 1 3 -890 60 -370J 10 170
+preplace netloc performance_monitor_0_conflict_count_2 1 1 3 -930 30 NJ 30 130
+preplace netloc performance_monitor_0_conflict_count_3 1 1 3 -1000 760 NJ 760 220
+preplace netloc performance_monitor_0_memory_utilization_percent 1 1 3 -890 690 NJ 690 110
+preplace netloc performance_monitor_0_stall_cycles_0 1 1 3 -950 710 NJ 710 130
+preplace netloc performance_monitor_0_stall_cycles_1 1 1 3 -1010 770 NJ 770 210
+preplace netloc performance_monitor_0_stall_cycles_2 1 1 3 -1020 780 NJ 780 200
+preplace netloc performance_monitor_0_stall_cycles_3 1 1 3 -1030 790 NJ 790 190
+preplace netloc performance_monitor_0_total_cycles 1 1 3 -1040 800 NJ 800 260
+preplace netloc performance_monitor_0_transaction_count_0 1 1 3 -1050 810 NJ 810 240
+preplace netloc performance_monitor_0_transaction_count_1 1 1 3 -1060 820 NJ 820 230
+preplace netloc performance_monitor_0_transaction_count_2 1 1 3 -940 700 NJ 700 140
+preplace netloc performance_monitor_0_transaction_count_3 1 1 3 -960 720 -480J 680 120
+preplace netloc port_addr_0_1 1 0 1 -1510J -210n
+preplace netloc port_burst_len_0_1 1 0 1 NJ -120
+preplace netloc port_en_0_1 1 0 1 -1490J -270n
+preplace netloc port_if_enhanced_0_port_rdata 1 1 4 NJ -230 -340J -110 280J -240 NJ
+preplace netloc port_if_enhanced_0_port_ready 1 1 4 NJ -210 -350J -120 300J -210 NJ
+preplace netloc port_if_enhanced_0_req_addr 1 1 2 -1080 -260 NJ
+preplace netloc port_if_enhanced_0_req_burst_len 1 1 2 -890 -200 NJ
+preplace netloc port_if_enhanced_0_req_priority 1 1 2 -990 -220 NJ
+preplace netloc port_if_enhanced_0_req_valid 1 1 2 N -190 -320J
+preplace netloc port_if_enhanced_0_req_wdata 1 1 2 -1070 -240 NJ
+preplace netloc port_if_enhanced_0_req_wr 1 1 2 -1090 -280 NJ
+preplace netloc port_priority_0_1 1 0 1 -1520J -150n
+preplace netloc port_wdata_0_1 1 0 1 -1520J -180n
+preplace netloc port_wr_0_1 1 0 1 -1500J -240n
+preplace netloc reg_addr_0_1 1 0 2 NJ 220 -1090J
+preplace netloc reg_en_0_1 1 0 2 NJ 160 -1080J
+preplace netloc reg_wdata_0_1 1 0 2 NJ 250 NJ
+preplace netloc reg_wr_0_1 1 0 2 NJ 190 -1090J
+preplace netloc reset_rtl_0_1 1 0 1 -1500J -410n
+preplace netloc scheduler_qos_0_bram_addr 1 3 1 260 -360n
+preplace netloc scheduler_qos_0_bram_en 1 3 1 290 -400n
+preplace netloc scheduler_qos_0_bram_wdata 1 3 1 250 -340n
+preplace netloc scheduler_qos_0_bram_wr 1 3 1 280 -380n
+preplace netloc scheduler_qos_0_conflict_flag 1 2 2 -310 -90 130
+preplace netloc scheduler_qos_0_granted_valid 1 2 2 -300 -80 110
+preplace netloc scheduler_qos_0_req_ready 1 0 4 -1460 20 NJ 20 -440J -20 230
+preplace netloc scheduler_qos_0_resp_rdata 1 0 4 -1430 -320 -1090J -510 NJ -510 110
+preplace netloc scheduler_qos_0_resp_valid 1 0 4 -1450 10 NJ 10 -420J -10 240
+preplace netloc scheduler_qos_0_selected_port 1 2 2 -300 630 250
+levelinfo -pg 1 -1540 -1260 -690 -100 450 600
+pagesize -pg 1 -db -bbox -sgen -1740 -640 810 830
+"
+}
+{
+   "da_board_cnt":"3",
+   "da_clkrst_cnt":"6"
+}

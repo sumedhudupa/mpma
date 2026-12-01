@@ -1,0 +1,47 @@
+# Python bytecode and local tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated simulation outputs and local run artifacts
+/memory_system.vcd
+/mpma_v2/results/
+/mpma_v2/.streamlit/secrets.toml
+*.vcd
+*.wdb
+*.wlf
+*.dcp
+*.log
+*.jou
+*.str
+*.pb
+*.dmp
+*.backup
+*.bak
+*.tmp
+
+# Vivado generated/cache directories (keep the project, sources, constraints,
+# testbenches, IP configuration, and hand-authored waveform configuration).
+/mpma_v2/mpma_v2.cache/
+/mpma_v2/mpma_v2.gen/
+/mpma_v2/mpma_v2.hw/
+/mpma_v2/mpma_v2.ip_user_files/
+/mpma_v2/mpma_v2.runs/
+/mpma_v2/mpma_v2.sim/
+
+# Common OS/editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

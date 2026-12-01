@@ -1,0 +1,1249 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0xEA3EE8E23FC24DD0",
+      "device": "xc7z020clg484-1",
+      "gen_directory": "../../../../mpma_v2.gen/sources_1/bd/mpma_bd1",
+      "name": "mpma_bd1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2025.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "clk_wiz_0": "",
+      "proc_sys_reset_0": "",
+      "scheduler_qos_0": "",
+      "port_if_enhanced_0": "",
+      "performance_monitor_0": "",
+      "config_registers_0": "",
+      "bram_ctrl_0": ""
+    },
+    "ports": {
+      "clk_100MHz": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "mpma_bd1_clk_100MHz",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "reset_rtl_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_HIGH"
+          }
+        }
+      },
+      "reg_wr_0": {
+        "direction": "I"
+      },
+      "reg_en_0": {
+        "direction": "I"
+      },
+      "reg_addr_0": {
+        "direction": "I",
+        "left": "9",
+        "right": "0"
+      },
+      "reg_wdata_0": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "port_priority_0": {
+        "direction": "I",
+        "left": "1",
+        "right": "0"
+      },
+      "port_addr_0": {
+        "direction": "I",
+        "left": "9",
+        "right": "0"
+      },
+      "port_wdata_0": {
+        "direction": "I",
+        "left": "31",
+        "right": "0"
+      },
+      "port_en_0": {
+        "direction": "I"
+      },
+      "port_wr_0": {
+        "direction": "I"
+      },
+      "port_burst_len_0": {
+        "direction": "I",
+        "left": "3",
+        "right": "0"
+      },
+      "port_rdata_0": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "port_ready_0": {
+        "direction": "O"
+      },
+      "port_priority_0_0": {
+        "direction": "O",
+        "left": "1",
+        "right": "0"
+      },
+      "port_priority_2_0": {
+        "direction": "O",
+        "left": "1",
+        "right": "0"
+      },
+      "port_priority_1_0": {
+        "direction": "O",
+        "left": "1",
+        "right": "0"
+      },
+      "port_priority_3_0": {
+        "direction": "O",
+        "left": "1",
+        "right": "0"
+      }
+    },
+    "components": {
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "17",
+        "xci_name": "mpma_bd1_clk_wiz_0_0",
+        "xci_path": "ip\\mpma_bd1_clk_wiz_0_0\\mpma_bd1_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "has_run_ip_tcl": "true"
+      },
+      "proc_sys_reset_0": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "ip_revision": "17",
+        "xci_name": "mpma_bd1_proc_sys_reset_0_0",
+        "xci_path": "ip\\mpma_bd1_proc_sys_reset_0_0\\mpma_bd1_proc_sys_reset_0_0.xci",
+        "inst_hier_path": "proc_sys_reset_0",
+        "has_run_ip_tcl": "true"
+      },
+      "scheduler_qos_0": {
+        "vlnv": "xilinx.com:module_ref:scheduler_qos:1.0",
+        "ip_revision": "1",
+        "xci_name": "mpma_bd1_scheduler_qos_0_0",
+        "xci_path": "ip\\mpma_bd1_scheduler_qos_0_0\\mpma_bd1_scheduler_qos_0_0.xci",
+        "inst_hier_path": "scheduler_qos_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "scheduler_qos",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst_n": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "arbiter_mode": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "port_weight_0": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "port_weight_1": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "port_weight_2": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "port_weight_3": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "req_valid": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "req_wr": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "req_addr": {
+            "direction": "I",
+            "left": "39",
+            "right": "0"
+          },
+          "req_wdata": {
+            "direction": "I",
+            "left": "127",
+            "right": "0"
+          },
+          "req_priority": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "req_burst_len": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "bram_en": {
+            "direction": "O"
+          },
+          "bram_wr": {
+            "direction": "O"
+          },
+          "bram_addr": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "bram_wdata": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "bram_rdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "resp_valid": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "resp_rdata": {
+            "direction": "O",
+            "left": "127",
+            "right": "0"
+          },
+          "req_ready": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "conflict_flag": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "selected_port": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "granted_valid": {
+            "direction": "O"
+          }
+        }
+      },
+      "port_if_enhanced_0": {
+        "vlnv": "xilinx.com:module_ref:port_if_enhanced:1.0",
+        "ip_revision": "1",
+        "xci_name": "mpma_bd1_port_if_enhanced_0_0",
+        "xci_path": "ip\\mpma_bd1_port_if_enhanced_0_0\\mpma_bd1_port_if_enhanced_0_0.xci",
+        "inst_hier_path": "port_if_enhanced_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "port_if_enhanced",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst_n": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "port_en": {
+            "direction": "I"
+          },
+          "port_wr": {
+            "direction": "I"
+          },
+          "port_addr": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "port_wdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "port_priority": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "port_burst_len": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "port_rdata": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "port_ready": {
+            "direction": "O"
+          },
+          "req_valid": {
+            "direction": "O"
+          },
+          "req_wr": {
+            "direction": "O"
+          },
+          "req_addr": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "req_wdata": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "req_priority": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "req_burst_len": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "resp_valid": {
+            "direction": "I"
+          },
+          "resp_rdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "req_ready": {
+            "direction": "I"
+          }
+        }
+      },
+      "performance_monitor_0": {
+        "vlnv": "xilinx.com:module_ref:performance_monitor:1.0",
+        "ip_revision": "1",
+        "xci_name": "mpma_bd1_performance_monitor_0_0",
+        "xci_path": "ip\\mpma_bd1_performance_monitor_0_0\\mpma_bd1_performance_monitor_0_0.xci",
+        "inst_hier_path": "performance_monitor_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "performance_monitor",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst_n": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "reset_counters": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "req_valid": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "req_accepted": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "resp_valid": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "conflict_flag": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "granted_valid": {
+            "direction": "I"
+          },
+          "selected_port": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "total_cycles": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "active_cycles": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_0": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_1": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_2": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_3": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "total_latency_0": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "total_latency_1": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "total_latency_2": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "total_latency_3": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_0": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_1": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_2": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_3": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_0": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_1": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_2": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_3": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "memory_utilization_percent": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_0": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_1": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_2": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_3": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "config_registers_0": {
+        "vlnv": "xilinx.com:module_ref:config_registers:1.0",
+        "ip_revision": "1",
+        "xci_name": "mpma_bd1_config_registers_0_0",
+        "xci_path": "ip\\mpma_bd1_config_registers_0_0\\mpma_bd1_config_registers_0_0.xci",
+        "inst_hier_path": "config_registers_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "config_registers",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst_n": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "reg_en": {
+            "direction": "I"
+          },
+          "reg_wr": {
+            "direction": "I"
+          },
+          "reg_addr": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "reg_wdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "reg_rdata": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "arbiter_mode": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "port_weight_0": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "port_weight_1": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "port_weight_2": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "port_weight_3": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "port_priority_0": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "port_priority_1": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "port_priority_2": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "port_priority_3": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "total_cycles": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "active_cycles": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_0": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_1": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_2": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "transaction_count_3": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_0": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_1": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_2": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "avg_latency_3": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_0": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_1": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_2": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "conflict_count_3": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_0": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_1": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_2": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "stall_cycles_3": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "memory_utilization_percent": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "reset_counters": {
+            "type": "rst",
+            "direction": "O"
+          }
+        }
+      },
+      "bram_ctrl_0": {
+        "vlnv": "xilinx.com:module_ref:bram_ctrl:1.0",
+        "ip_revision": "1",
+        "xci_name": "mpma_bd1_bram_ctrl_0_0",
+        "xci_path": "ip\\mpma_bd1_bram_ctrl_0_0\\mpma_bd1_bram_ctrl_0_0.xci",
+        "inst_hier_path": "bram_ctrl_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "bram_ctrl",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "en": {
+            "direction": "I"
+          },
+          "wr": {
+            "direction": "I"
+          },
+          "addr": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "wdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "rdata": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "bram_ctrl_0_rdata": {
+        "ports": [
+          "bram_ctrl_0/rdata",
+          "scheduler_qos_0/bram_rdata"
+        ]
+      },
+      "clk_100MHz_1": {
+        "ports": [
+          "clk_100MHz",
+          "clk_wiz_0/clk_in1"
+        ]
+      },
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "bram_ctrl_0/clk",
+          "config_registers_0/clk",
+          "performance_monitor_0/clk",
+          "port_if_enhanced_0/clk",
+          "proc_sys_reset_0/slowest_sync_clk",
+          "scheduler_qos_0/clk"
+        ]
+      },
+      "config_registers_0_arbiter_mode": {
+        "ports": [
+          "config_registers_0/arbiter_mode",
+          "scheduler_qos_0/arbiter_mode"
+        ]
+      },
+      "config_registers_0_port_priority_0": {
+        "ports": [
+          "config_registers_0/port_priority_0",
+          "port_priority_0_0"
+        ]
+      },
+      "config_registers_0_port_priority_1": {
+        "ports": [
+          "config_registers_0/port_priority_1",
+          "port_priority_1_0"
+        ]
+      },
+      "config_registers_0_port_priority_2": {
+        "ports": [
+          "config_registers_0/port_priority_2",
+          "port_priority_2_0"
+        ]
+      },
+      "config_registers_0_port_priority_3": {
+        "ports": [
+          "config_registers_0/port_priority_3",
+          "port_priority_3_0"
+        ]
+      },
+      "config_registers_0_port_weight_0": {
+        "ports": [
+          "config_registers_0/port_weight_0",
+          "scheduler_qos_0/port_weight_0"
+        ]
+      },
+      "config_registers_0_port_weight_1": {
+        "ports": [
+          "config_registers_0/port_weight_1",
+          "scheduler_qos_0/port_weight_1"
+        ]
+      },
+      "config_registers_0_port_weight_2": {
+        "ports": [
+          "config_registers_0/port_weight_2",
+          "scheduler_qos_0/port_weight_2"
+        ]
+      },
+      "config_registers_0_port_weight_3": {
+        "ports": [
+          "config_registers_0/port_weight_3",
+          "scheduler_qos_0/port_weight_3"
+        ]
+      },
+      "config_registers_0_reset_counters": {
+        "ports": [
+          "proc_sys_reset_0/ext_reset_in",
+          "port_if_enhanced_0/rst_n",
+          "config_registers_0/rst_n",
+          "performance_monitor_0/rst_n",
+          "scheduler_qos_0/rst_n"
+        ]
+      },
+      "config_registers_0_reset_counters1": {
+        "ports": [
+          "config_registers_0/reset_counters",
+          "performance_monitor_0/reset_counters"
+        ]
+      },
+      "performance_monitor_0_active_cycles": {
+        "ports": [
+          "performance_monitor_0/active_cycles",
+          "config_registers_0/active_cycles"
+        ]
+      },
+      "performance_monitor_0_avg_latency_0": {
+        "ports": [
+          "performance_monitor_0/avg_latency_0",
+          "config_registers_0/avg_latency_0"
+        ]
+      },
+      "performance_monitor_0_avg_latency_1": {
+        "ports": [
+          "performance_monitor_0/avg_latency_1",
+          "config_registers_0/avg_latency_1"
+        ]
+      },
+      "performance_monitor_0_avg_latency_2": {
+        "ports": [
+          "performance_monitor_0/avg_latency_2",
+          "config_registers_0/avg_latency_2"
+        ]
+      },
+      "performance_monitor_0_avg_latency_3": {
+        "ports": [
+          "performance_monitor_0/avg_latency_3",
+          "config_registers_0/avg_latency_3"
+        ]
+      },
+      "performance_monitor_0_conflict_count_0": {
+        "ports": [
+          "performance_monitor_0/conflict_count_0",
+          "config_registers_0/conflict_count_0"
+        ]
+      },
+      "performance_monitor_0_conflict_count_1": {
+        "ports": [
+          "performance_monitor_0/conflict_count_1",
+          "config_registers_0/conflict_count_1"
+        ]
+      },
+      "performance_monitor_0_conflict_count_2": {
+        "ports": [
+          "performance_monitor_0/conflict_count_2",
+          "config_registers_0/conflict_count_2"
+        ]
+      },
+      "performance_monitor_0_conflict_count_3": {
+        "ports": [
+          "performance_monitor_0/conflict_count_3",
+          "config_registers_0/conflict_count_3"
+        ]
+      },
+      "performance_monitor_0_memory_utilization_percent": {
+        "ports": [
+          "performance_monitor_0/memory_utilization_percent",
+          "config_registers_0/memory_utilization_percent"
+        ]
+      },
+      "performance_monitor_0_stall_cycles_0": {
+        "ports": [
+          "performance_monitor_0/stall_cycles_0",
+          "config_registers_0/stall_cycles_0"
+        ]
+      },
+      "performance_monitor_0_stall_cycles_1": {
+        "ports": [
+          "performance_monitor_0/stall_cycles_1",
+          "config_registers_0/stall_cycles_1"
+        ]
+      },
+      "performance_monitor_0_stall_cycles_2": {
+        "ports": [
+          "performance_monitor_0/stall_cycles_2",
+          "config_registers_0/stall_cycles_2"
+        ]
+      },
+      "performance_monitor_0_stall_cycles_3": {
+        "ports": [
+          "performance_monitor_0/stall_cycles_3",
+          "config_registers_0/stall_cycles_3"
+        ]
+      },
+      "performance_monitor_0_total_cycles": {
+        "ports": [
+          "performance_monitor_0/total_cycles",
+          "config_registers_0/total_cycles"
+        ]
+      },
+      "performance_monitor_0_transaction_count_0": {
+        "ports": [
+          "performance_monitor_0/transaction_count_0",
+          "config_registers_0/transaction_count_0"
+        ]
+      },
+      "performance_monitor_0_transaction_count_1": {
+        "ports": [
+          "performance_monitor_0/transaction_count_1",
+          "config_registers_0/transaction_count_1"
+        ]
+      },
+      "performance_monitor_0_transaction_count_2": {
+        "ports": [
+          "performance_monitor_0/transaction_count_2",
+          "config_registers_0/transaction_count_2"
+        ]
+      },
+      "performance_monitor_0_transaction_count_3": {
+        "ports": [
+          "performance_monitor_0/transaction_count_3",
+          "config_registers_0/transaction_count_3"
+        ]
+      },
+      "port_addr_0_1": {
+        "ports": [
+          "port_addr_0",
+          "port_if_enhanced_0/port_addr"
+        ]
+      },
+      "port_burst_len_0_1": {
+        "ports": [
+          "port_burst_len_0",
+          "port_if_enhanced_0/port_burst_len"
+        ]
+      },
+      "port_en_0_1": {
+        "ports": [
+          "port_en_0",
+          "port_if_enhanced_0/port_en"
+        ]
+      },
+      "port_if_enhanced_0_port_rdata": {
+        "ports": [
+          "port_if_enhanced_0/port_rdata",
+          "port_rdata_0"
+        ]
+      },
+      "port_if_enhanced_0_port_ready": {
+        "ports": [
+          "port_if_enhanced_0/port_ready",
+          "port_ready_0"
+        ]
+      },
+      "port_if_enhanced_0_req_addr": {
+        "ports": [
+          "port_if_enhanced_0/req_addr",
+          "scheduler_qos_0/req_addr"
+        ]
+      },
+      "port_if_enhanced_0_req_burst_len": {
+        "ports": [
+          "port_if_enhanced_0/req_burst_len",
+          "scheduler_qos_0/req_burst_len"
+        ]
+      },
+      "port_if_enhanced_0_req_priority": {
+        "ports": [
+          "port_if_enhanced_0/req_priority",
+          "scheduler_qos_0/req_priority"
+        ]
+      },
+      "port_if_enhanced_0_req_valid": {
+        "ports": [
+          "port_if_enhanced_0/req_valid",
+          "performance_monitor_0/req_valid",
+          "scheduler_qos_0/req_valid"
+        ]
+      },
+      "port_if_enhanced_0_req_wdata": {
+        "ports": [
+          "port_if_enhanced_0/req_wdata",
+          "scheduler_qos_0/req_wdata"
+        ]
+      },
+      "port_if_enhanced_0_req_wr": {
+        "ports": [
+          "port_if_enhanced_0/req_wr",
+          "scheduler_qos_0/req_wr"
+        ]
+      },
+      "port_priority_0_1": {
+        "ports": [
+          "port_priority_0",
+          "port_if_enhanced_0/port_priority"
+        ]
+      },
+      "port_wdata_0_1": {
+        "ports": [
+          "port_wdata_0",
+          "port_if_enhanced_0/port_wdata"
+        ]
+      },
+      "port_wr_0_1": {
+        "ports": [
+          "port_wr_0",
+          "port_if_enhanced_0/port_wr"
+        ]
+      },
+      "reg_addr_0_1": {
+        "ports": [
+          "reg_addr_0",
+          "config_registers_0/reg_addr"
+        ]
+      },
+      "reg_en_0_1": {
+        "ports": [
+          "reg_en_0",
+          "config_registers_0/reg_en"
+        ]
+      },
+      "reg_wdata_0_1": {
+        "ports": [
+          "reg_wdata_0",
+          "config_registers_0/reg_wdata"
+        ]
+      },
+      "reg_wr_0_1": {
+        "ports": [
+          "reg_wr_0",
+          "config_registers_0/reg_wr"
+        ]
+      },
+      "reset_rtl_0_1": {
+        "ports": [
+          "reset_rtl_0",
+          "clk_wiz_0/reset"
+        ]
+      },
+      "scheduler_qos_0_bram_addr": {
+        "ports": [
+          "scheduler_qos_0/bram_addr",
+          "bram_ctrl_0/addr"
+        ]
+      },
+      "scheduler_qos_0_bram_en": {
+        "ports": [
+          "scheduler_qos_0/bram_en",
+          "bram_ctrl_0/en"
+        ]
+      },
+      "scheduler_qos_0_bram_wdata": {
+        "ports": [
+          "scheduler_qos_0/bram_wdata",
+          "bram_ctrl_0/wdata"
+        ]
+      },
+      "scheduler_qos_0_bram_wr": {
+        "ports": [
+          "scheduler_qos_0/bram_wr",
+          "bram_ctrl_0/wr"
+        ]
+      },
+      "scheduler_qos_0_conflict_flag": {
+        "ports": [
+          "scheduler_qos_0/conflict_flag",
+          "performance_monitor_0/conflict_flag"
+        ]
+      },
+      "scheduler_qos_0_granted_valid": {
+        "ports": [
+          "scheduler_qos_0/granted_valid",
+          "performance_monitor_0/granted_valid"
+        ]
+      },
+      "scheduler_qos_0_req_ready": {
+        "ports": [
+          "scheduler_qos_0/req_ready",
+          "port_if_enhanced_0/req_ready",
+          "performance_monitor_0/req_accepted"
+        ]
+      },
+      "scheduler_qos_0_resp_rdata": {
+        "ports": [
+          "scheduler_qos_0/resp_rdata",
+          "port_if_enhanced_0/resp_rdata"
+        ]
+      },
+      "scheduler_qos_0_resp_valid": {
+        "ports": [
+          "scheduler_qos_0/resp_valid",
+          "port_if_enhanced_0/resp_valid",
+          "performance_monitor_0/resp_valid"
+        ]
+      },
+      "scheduler_qos_0_selected_port": {
+        "ports": [
+          "scheduler_qos_0/selected_port",
+          "performance_monitor_0/selected_port"
+        ]
+      }
+    }
+  }
+}
