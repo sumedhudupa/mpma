@@ -92,10 +92,10 @@ def run_software(config: dict, run_dir: Path) -> tuple[bool, str]:
     return simulated.returncode == 0, output + simulated.stdout
 
 
-def run_rtl(config: dict, run_dir: Path, use_wsl: bool, rtl_only: bool) -> tuple[bool, str]:
+def run_rtl(config: dict, run_dir: Path, use_wsl: bool, rtl_only: bool) -> tuple[bool, str, Path]:
     stimulus, output, ok = make_stimulus(config, run_dir)
     if not ok:
-        return False, output
+        return False, output, stimulus
     trace = run_dir / "rtl_trace.csv"
     command = [
         sys.executable, str(PYTHON_DIR / "run_regression.py"),
@@ -104,7 +104,7 @@ def run_rtl(config: dict, run_dir: Path, use_wsl: bool, rtl_only: bool) -> tuple
     if rtl_only:
         command.append("--rtl-only")
     simulated = run(command)
-    return simulated.returncode == 0 and trace.exists(), output + simulated.stdout
+    return simulated.returncode == 0 and trace.exists(), output + simulated.stdout, stimulus
 
 
 def add_metrics_and_charts(trace: Path, report_path: Path, independent: bool = False) -> tuple[bool, str]:
@@ -183,7 +183,7 @@ with rtl_tab:
     if st.button("Run RTL simulation", type="primary", key="run_rtl"):
         run_dir = new_run_dir("rtl")
         with st.status("Generating the selected workload and invoking RTL simulation...", expanded=True) as status:
-            success, output = run_rtl(rtl_config, run_dir, use_wsl=True, rtl_only=True)
+            success, output, _stimulus_path = run_rtl(rtl_config, run_dir, use_wsl=True, rtl_only=True)
             st.code(output)
             status.update(label="RTL simulation complete" if success else "RTL simulation failed",
                           state="complete" if success else "error")
@@ -204,8 +204,8 @@ with paired_tab:
     paired_config = configuration_panel("paired")
     if st.button("Run both simulations and compare", type="primary", key="run_paired"):
         run_dir = new_run_dir("parallel")
-        with st.status("Running RTL, independently replaying its inputs in Python, and comparing outputs...", expanded=True) as status:
-            rtl_ok, rtl_output = run_rtl(paired_config, run_dir, use_wsl=True, rtl_only=True)
+        with st.status("Running RTL and independently executing the Python golden model on the same stimulus, then comparing outputs...", expanded=True) as status:
+            rtl_ok, rtl_output, stimulus_path = run_rtl(paired_config, run_dir, use_wsl=True, rtl_only=True)
             st.code(rtl_output)
             if not rtl_ok:
                 status.update(label="RTL simulation did not produce a valid trace", state="error")
@@ -213,19 +213,29 @@ with paired_tab:
             else:
                 rtl_trace = run_dir / "rtl_trace.csv"
                 python_trace = run_dir / "python_trace.csv"
+                python_metric_path = run_dir / "python_metrics.json"
+                # Run the Python golden model INDEPENDENTLY on the original
+                # stimulus (not on RTL's captured inputs).  This is the real
+                # golden-model check: if RTL is wrong, Python won't mimic it.
                 model_result = run([
-                    sys.executable, str(PYTHON_DIR / "run_model.py"), str(rtl_trace), "--out", str(python_trace),
+                    sys.executable, str(PYTHON_DIR / "simulate_software.py"), str(stimulus_path),
+                    "--out", str(python_trace), "--metrics", str(python_metric_path),
                 ])
+                # The RTL testbench captures registered outputs at negedge, so
+                # RTL row N's outputs reflect inputs[N-1].  The Python model
+                # produces same-cycle outputs (Python row N reflects inputs[N]).
+                # Align by shifting Python one cycle behind RTL.
                 comparison = run([
                     sys.executable, str(PYTHON_DIR / "compare_results.py"), str(rtl_trace), str(python_trace),
+                    "--python-lag", "1",
                 ]) if model_result.returncode == 0 else model_result
                 st.code(model_result.stdout + "\n" + comparison.stdout)
                 metric_path = run_dir / "metrics.json"
                 metrics_ok, metric_output = add_metrics_and_charts(rtl_trace, metric_path, independent=True)
-                python_metric_path = run_dir / "python_metrics.json"
-                python_metrics_ok, python_metric_output = add_metrics_and_charts(
-                    python_trace, python_metric_path, independent=True
-                ) if model_result.returncode == 0 else (False, "Python trace was not generated.")
+                # Python metrics are already written by simulate_software.py;
+                # read them back for the dashboard / plots.
+                python_metrics_ok = python_metric_path.exists()
+                python_metric_output = "" if python_metrics_ok else "Python metrics were not generated."
                 plot_result = run([
                     sys.executable, str(PYTHON_DIR / "plot_results.py"), str(rtl_trace),
                     str(python_trace), str(metric_path), str(python_metric_path),

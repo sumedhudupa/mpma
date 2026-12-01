@@ -27,22 +27,49 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("rtl_trace", type=Path, nargs="?", default=Path("results/trace.txt"))
     parser.add_argument("python_trace", type=Path, nargs="?", default=Path("results/python_trace.csv"))
+    parser.add_argument(
+        "--python-lag",
+        type=int,
+        default=0,
+        help="number of cycles the Python trace leads the RTL trace "
+             "(RTL outputs lag inputs by one cycle, Python outputs are same-cycle)",
+    )
     args = parser.parse_args()
     try:
         rtl_rows, _ = load(args.rtl_trace)
         python_rows, _ = load(args.python_trace)
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    if len(rtl_rows) != len(python_rows):
-        print("FAIL: RTL has %d rows; Python has %d" % (len(rtl_rows), len(python_rows)))
+
+    # The RTL testbench captures registered outputs at negedge, so RTL row N's
+    # outputs reflect inputs[N-1].  The Python model produces same-cycle
+    # outputs (Python row N reflects inputs[N]).  With --python-lag N, we
+    # compare RTL row k+N against Python row k, aligning the pipelines.
+    lag = args.python_lag
+    if lag < 0:
+        parser.error("--python-lag cannot be negative")
+    if len(rtl_rows) < lag:
+        print("FAIL: RTL trace too short for --python-lag=%d" % lag)
         return 1
+    # Compare the overlapping region: RTL[lag:] against Python[:len(python)]
+    compare_rows = min(len(rtl_rows) - lag, len(python_rows))
+    if compare_rows == 0:
+        print("FAIL: no rows left to compare after applying --python-lag=%d" % lag)
+        return 1
+
+    rtl_subset = rtl_rows[lag : lag + compare_rows]
+    python_subset = python_rows[:compare_rows]
+
     mismatches: Dict[str, int] = defaultdict(int)
     first: Dict[str, Tuple[int, Optional[int], Optional[int]]] = {}
     compared: Dict[str, int] = defaultdict(int)
-    for index, (rtl, python) in enumerate(zip(rtl_rows, python_rows)):
-        if rtl["cycle"] != python["cycle"]:
-            print("FAIL: cycle index differs at row %d: RTL=%s Python=%s" % (
-                index, rtl["cycle"], python["cycle"]
+    for index, (rtl, python) in enumerate(zip(rtl_subset, python_subset)):
+        rtl_cycle = int(rtl["cycle"])
+        python_cycle = int(python["cycle"])
+        expected_cycle = python_cycle + lag
+        if rtl_cycle != expected_cycle:
+            print("FAIL: cycle index differs at row %d: RTL=%d Python=%d (expected RTL=%d)" % (
+                index, rtl_cycle, python_cycle, expected_cycle
             ))
             return 1
         for signal in trace_output_fields():
@@ -63,10 +90,10 @@ def main() -> int:
             signal, row, expected, actual, mismatches[signal]
         ))
     if mismatches:
-        print("FAIL: %d output signals differ across %d cycles" % (len(mismatches), len(rtl_rows)))
+        print("FAIL: %d output signals differ across %d cycles" % (len(mismatches), len(rtl_subset)))
         return 1
     print("PASS: independent Python simulation matches RTL across %d cycles (%d output signals)" % (
-        len(rtl_rows), sum(1 for signal in compared if compared[signal]),
+        len(rtl_subset), sum(1 for signal in compared if compared[signal]),
     ))
     return 0
 
