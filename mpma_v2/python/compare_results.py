@@ -48,7 +48,10 @@ def main() -> int:
         for signal in trace_output_fields():
             actual = parse_value(rtl[signal])
             expected = parse_value(python[signal])
-            if actual is None or expected is None:
+            # Skip only when BOTH sides are absent/x. A value on one side and
+            # nothing on the other is a real mismatch (e.g. RTL drives bram_en
+            # but the Python model leaves it None/"").
+            if actual is None and expected is None:
                 continue
             compared[signal] += 1
             if actual != expected:

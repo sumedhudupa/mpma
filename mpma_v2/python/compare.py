@@ -51,7 +51,11 @@ def main() -> int:
             for signal in trace_output_fields():
                 actual = parse_value(row[signal])
                 wanted = expected[signal]
-                if actual is None or wanted is None or actual == wanted:
+                # Skip only when BOTH sides are absent/x. A value on one side
+                # and nothing on the other is a real mismatch.
+                if actual is None and wanted is None:
+                    continue
+                if actual == wanted:
                     continue
                 mismatch_counts[signal] += 1
                 if signal not in first_mismatch:

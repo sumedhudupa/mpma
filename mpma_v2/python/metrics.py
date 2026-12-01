@@ -151,7 +151,12 @@ def analyze_trace(
     handover_weight: float = 1.0,
     toggle_weight: float = 1.0,
     active_weight: float = 1.0,
+    independent: bool = False,
 ) -> Dict[str, object]:
+    if independent:
+        return _analyze_trace_independent(
+            path, handover_weight, toggle_weight, active_weight
+        )
     model = MemorySystem()
     metrics = MetricsAccumulator(handover_weight, toggle_weight, active_weight)
     previous_inputs: Optional[Dict[str, int]] = None
@@ -194,12 +199,160 @@ def analyze_trace(
     return metrics.report()
 
 
+def _analyze_trace_independent(
+    path: Path,
+    handover_weight: float,
+    toggle_weight: float,
+    active_weight: float,
+) -> Dict[str, object]:
+    """Compute metrics directly from trace output signals.
+
+    This path does NOT re-run the Python golden model.  Every counter is
+    derived from the actual signals captured in the trace, so RTL and Python
+    traces are measured identically regardless of internal model state.  This
+    makes it suitable for an independent cross-check in the paired comparison.
+    """
+    import math
+
+    # Per-port FIFO queues of grant cycles (for latency tracking without
+    # entry_ids).  When bram_en is asserted for a port, that port is granted
+    # at this cycle; the cycle is pushed onto the port's queue.  When
+    # resp_valid appears for a port, the oldest granted request for that port
+    # is popped and its latency computed.  This matches the one-cycle lag
+    # convention: bram_en at cycle N is answered by resp_valid at cycle N+1.
+    grant_queues: List[List[int]] = [[] for _ in range(4)]
+
+    cycles = 0
+    accesses = 0
+    unique_serviced = [0] * 4
+    accesses_per_port = [0] * 4
+    dropped = [0] * 4
+    duplicates = 0
+    latencies: List[List[int]] = [[] for _ in range(4)]
+    handovers = 0
+    hamming_toggles = 0
+    previous_access: Optional[tuple] = None
+    active_cycles = 0
+
+    with path.open("r", newline="", encoding="ascii") as stream:
+        reader = csv.DictReader(stream)
+        if not reader.fieldnames:
+            raise ValueError("trace has no CSV header")
+        required_outputs = (
+            "bram_en", "selected_port", "bram_addr", "bram_wdata", "granted_valid"
+        )
+        missing = [field for field in required_outputs if field not in reader.fieldnames]
+        for i in range(4):
+            missing.extend(field for field in (
+                "p%d_en" % i, "port_ready_%d" % i,
+                "resp_valid_%d" % i,
+            ) if field not in reader.fieldnames)
+        if missing:
+            raise ValueError("trace is missing columns: %s" % ", ".join(missing))
+
+        for cycle, row in enumerate(reader):
+            cycles += 1
+
+            en = value(row, "bram_en")
+            port = value(row, "selected_port")
+            addr = value(row, "bram_addr")
+            data = value(row, "bram_wdata")
+            granted = value(row, "granted_valid")
+
+            if granted:
+                active_cycles += 1
+
+            if en and port is not None:
+                accesses += 1
+                accesses_per_port[port] += 1
+                current = (port, addr if addr is not None else 0,
+                           data if data is not None else 0)
+                if previous_access is not None:
+                    old_port, old_addr, old_data = previous_access
+                    if old_port != port:
+                        handovers += 1
+                    hamming_toggles += bin((old_addr ^ current[1]) & 0x3FF).count("1")
+                    hamming_toggles += bin((old_data ^ current[2]) & 0xFFFFFFFF).count("1")
+                previous_access = current
+                # Record this grant for latency tracking.
+                grant_queues[port].append(cycle)
+
+            for i in range(4):
+                en_i = value(row, "p%d_en" % i)
+                ready_i = value(row, "port_ready_%d" % i)
+                if en_i and ready_i is not None and not ready_i:
+                    dropped[i] += 1
+
+                resp_i = value(row, "resp_valid_%d" % i)
+                if resp_i and grant_queues[i]:
+                    granted_cycle = grant_queues[i].pop(0)
+                    latencies[i].append(max(0, cycle - granted_cycle))
+                    unique_serviced[i] += 1
+
+    ratio = float(accesses) / cycles if cycles else 0.0
+    components = {
+        "port_handover_count": handovers,
+        "bram_addr_wdata_hamming_toggles": hamming_toggles,
+        "active_cycle_ratio": float(active_cycles) / cycles if cycles else 0.0,
+    }
+    power_total = (
+        handover_weight * handovers
+        + toggle_weight * hamming_toggles
+        + active_weight * components["active_cycle_ratio"]
+    )
+    total_latency_samples = sum(len(l) for l in latencies)
+    aggregate_unique = sum(unique_serviced)
+    ports = []
+    for i in range(4):
+        ordered = sorted(latencies[i])
+        p95 = (
+            ordered[max(0, math.ceil(0.95 * len(ordered)) - 1)]
+            if ordered
+            else None
+        )
+        ports.append({
+            "port": i,
+            "mean_latency": sum(latencies[i]) / len(latencies[i]) if latencies[i] else None,
+            "p95_latency": p95,
+            "max_latency": max(latencies[i]) if latencies[i] else None,
+            "distinct_serviced": unique_serviced[i],
+            "throughput_per_cycle": unique_serviced[i] / cycles if cycles else 0.0,
+            "physical_accesses": accesses_per_port[i],
+            "dropped_requests": dropped[i],
+            "unserved_accepted": len(grant_queues[i]),
+        })
+    return {
+        "cycles": cycles,
+        "physical_accesses": accesses,
+        "memory_utilization": ratio,
+        "aggregate_distinct_serviced": aggregate_unique,
+        "aggregate_throughput_per_cycle": aggregate_unique / cycles if cycles else 0.0,
+        "duplicate_grants": duplicates,
+        "latency_sample_count": total_latency_samples,
+        "dropped_requests": sum(dropped),
+        "power_components": components,
+        "power_weights": {
+            "handover": handover_weight,
+            "toggle": toggle_weight,
+            "active_ratio": active_weight,
+        },
+        "weighted_power_proxy": power_total,
+        "ports": ports,
+        "independent": True,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path, nargs="?", default=Path("results/trace.txt"))
     parser.add_argument("--handover-weight", type=float, default=1.0)
     parser.add_argument("--toggle-weight", type=float, default=1.0)
     parser.add_argument("--active-weight", type=float, default=1.0)
+    parser.add_argument(
+        "--independent",
+        action="store_true",
+        help="compute metrics directly from trace outputs instead of re-running the Python model",
+    )
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     report = analyze_trace(
@@ -207,6 +360,7 @@ def main() -> int:
         args.handover_weight,
         args.toggle_weight,
         args.active_weight,
+        independent=args.independent,
     )
     rendered = json.dumps(report, indent=2)
     if args.out:

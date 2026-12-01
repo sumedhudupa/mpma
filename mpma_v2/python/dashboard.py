@@ -107,10 +107,13 @@ def run_rtl(config: dict, run_dir: Path, use_wsl: bool, rtl_only: bool) -> tuple
     return simulated.returncode == 0 and trace.exists(), output + simulated.stdout
 
 
-def add_metrics_and_charts(trace: Path, report_path: Path) -> tuple[bool, str]:
-    metrics_result = run([
+def add_metrics_and_charts(trace: Path, report_path: Path, independent: bool = False) -> tuple[bool, str]:
+    command = [
         sys.executable, str(PYTHON_DIR / "metrics.py"), str(trace), "--out", str(report_path),
-    ])
+    ]
+    if independent:
+        command.append("--independent")
+    metrics_result = run(command)
     return metrics_result.returncode == 0, metrics_result.stdout
 
 
@@ -186,7 +189,7 @@ with rtl_tab:
                           state="complete" if success else "error")
         if success:
             metric_path = run_dir / "metrics.json"
-            metrics_ok, metric_output = add_metrics_and_charts(run_dir / "rtl_trace.csv", metric_path)
+            metrics_ok, metric_output = add_metrics_and_charts(run_dir / "rtl_trace.csv", metric_path, independent=True)
             if not metrics_ok:
                 st.error(metric_output)
             st.session_state["rtl_run_dir"] = str(run_dir)
@@ -218,10 +221,10 @@ with paired_tab:
                 ]) if model_result.returncode == 0 else model_result
                 st.code(model_result.stdout + "\n" + comparison.stdout)
                 metric_path = run_dir / "metrics.json"
-                metrics_ok, metric_output = add_metrics_and_charts(rtl_trace, metric_path)
+                metrics_ok, metric_output = add_metrics_and_charts(rtl_trace, metric_path, independent=True)
                 python_metric_path = run_dir / "python_metrics.json"
                 python_metrics_ok, python_metric_output = add_metrics_and_charts(
-                    python_trace, python_metric_path
+                    python_trace, python_metric_path, independent=True
                 ) if model_result.returncode == 0 else (False, "Python trace was not generated.")
                 plot_result = run([
                     sys.executable, str(PYTHON_DIR / "plot_results.py"), str(rtl_trace),

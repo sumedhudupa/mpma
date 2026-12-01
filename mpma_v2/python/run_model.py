@@ -1,4 +1,14 @@
-"""Run the Python golden model from the input/configuration columns of an RTL trace."""
+"""Run the Python golden model from the input/configuration columns of an RTL trace.
+
+Timing convention (one-cycle lag):
+-----------------------------------
+The RTL testbench captures registered outputs at negedge, so the trace row for
+cycle N contains outputs produced from the inputs sampled at cycle N-1.
+This replayer follows the same convention: row N's outputs are computed by
+model.step(inputs[N-1]), matching the RTL trace exactly.  Outputs therefore lag
+their corresponding inputs by one cycle; do not interpret row N's outputs as a
+combinational function of row N's inputs.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +18,19 @@ from pathlib import Path
 from typing import Dict, Optional
 
 from model import MemorySystem, input_fields, trace_output_fields
+
+
+def _parse_input_value(raw: str) -> int:
+    """Parse a trace input cell, treating x/z/empty as 0.
+
+    RTL traces may emit 'x' or 'z' (or blank) for signals during reset or
+    before they are driven.  int('x', 0) would raise ValueError; instead map
+    any non-numeric cell to 0 so the replayer never crashes on an RTL trace.
+    """
+    text = raw.strip().lower()
+    if not text or any(bit in text for bit in "xz"):
+        return 0
+    return int(text, 0)
 
 
 def simulate_trace(source: Path, destination: Path) -> int:
@@ -27,7 +50,7 @@ def simulate_trace(source: Path, destination: Path) -> int:
             writer = csv.DictWriter(output_stream, fieldnames=fields)
             writer.writeheader()
             for row in reader:
-                current_inputs = {name: int(row[name], 0) for name in input_fields()}
+                current_inputs = {name: _parse_input_value(row[name]) for name in input_fields()}
                 if not current_inputs["rst_n"]:
                     model.async_reset()
                     outputs = model.outputs()
